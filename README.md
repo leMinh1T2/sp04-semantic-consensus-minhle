@@ -12,12 +12,42 @@ When validators or agents submit structured votes via commit-reveal, strict equa
 3. Acting as an **optional tie-breaker** only when hard structured voting fails to reach a clear majority.
 4. Evaluating the tie-breaker against baseline hard voting on labelled disagreement cases.
 
-## Running Tests
+## Repository Structure
+
+```text
+.
+├── data/
+│   └── disagreement_cases.json
+├── docs/
+│   └── design.md
+├── schemas/
+│   ├── semantic_consensus_request.schema.json
+│   └── semantic_consensus_response.schema.json
+├── scripts/
+│   └── evaluate.py
+├── src/
+│   └── sp04_semantic_consensus/
+│       ├── __init__.py
+│       ├── evaluator.py
+│       ├── models.py
+│       ├── scorer.py
+│       └── tiebreaker.py
+├── tests/
+│   ├── __init__.py
+│   ├── test_evaluator.py
+│   ├── test_scorer.py
+│   └── test_tiebreaker.py
+└── .github/workflows/
+    └── ci.yml
+```
+
+## Running Tests & Evaluation
 
 Requires Python 3.10+ (standard library only):
 
 ```bash
 python -m unittest discover -s tests -t . -v
+python scripts/evaluate.py --seed 42
 ```
 
 ## Integration Note
