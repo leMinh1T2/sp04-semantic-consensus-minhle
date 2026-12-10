@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/leMinh1T2/sp04-semantic-consensus-minhle/schemas/semantic_consensus_response.schema.json",
+  "title": "SemanticConsensusResponse",
+  "description": "Draft W1 output contract for SP04 optional semantic tie-breaker (pending alignment with phunghx/BlockChain shared schemas).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "round_id",
+    "resolution_status",
+    "used_tiebreaker",
+    "winning_label",
+    "confidence",
+    "seed",
+    "scorer_version",
+    "label_scores"
+  ],
+  "properties": {
+    "round_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution_status": {
+      "type": "string",
+      "enum": ["hard_majority", "semantic_resolved", "unresolved"]
+    },
+    "used_tiebreaker": {
+      "type": "boolean"
+    },
+    "winning_label": {
+      "type": ["string", "null"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "scorer_version": {
+      "type": "string"
+    },
+    "label_scores": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    }
+  }
+}
