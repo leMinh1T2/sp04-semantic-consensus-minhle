@@ -1,0 +1,159 @@
+[
+  {
+    "case_id": "disagree-01",
+    "description": "Three-way split where two voters agree semantically on privilege escalation.",
+    "expected_label": "ESCALATE",
+    "votes": [
+      {
+        "voter_id": "agent-1",
+        "structured_label": "ESCALATE",
+        "judgment_text": "Unauthorized privilege escalation detected using leaked admin token.",
+        "weight": 1.2
+      },
+      {
+        "voter_id": "agent-2",
+        "structured_label": "QUARANTINE",
+        "judgment_text": "Privilege escalation attempt observed with unauthorized admin credentials.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-3",
+        "structured_label": "ALLOW",
+        "judgment_text": "Routine periodic health check from worker node.",
+        "weight": 1.0
+      }
+    ]
+  },
+  {
+    "case_id": "disagree-02",
+    "description": "Four-voter 2-vs-1-vs-1 tie with semantic alignment on prompt injection.",
+    "expected_label": "BLOCK",
+    "votes": [
+      {
+        "voter_id": "agent-1",
+        "structured_label": "BLOCK",
+        "judgment_text": "Prompt injection override trying to exfiltrate system instructions.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-2",
+        "structured_label": "BLOCK",
+        "judgment_text": "Detected instruction override attempting hidden prompt exfiltration.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-3",
+        "structured_label": "REVIEW",
+        "judgment_text": "Prompt injection attempt seeking confidential system instructions.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-4",
+        "structured_label": "ALLOW",
+        "judgment_text": "Normal user summary request with benign formatting.",
+        "weight": 1.0
+      }
+    ]
+  },
+  {
+    "case_id": "disagree-03",
+    "description": "Three-way tie on outbound data exfiltration alert.",
+    "expected_label": "ISOLATE",
+    "votes": [
+      {
+        "voter_id": "agent-1",
+        "structured_label": "ISOLATE",
+        "judgment_text": "Suspicious outbound data exfiltration spike to unverified external host.",
+        "weight": 1.1
+      },
+      {
+        "voter_id": "agent-2",
+        "structured_label": "ALERT",
+        "judgment_text": "Anomalous external data exfiltration traffic from sandbox container.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-3",
+        "structured_label": "ALLOW",
+        "judgment_text": "Local cache warmup completed inside internal cluster.",
+        "weight": 1.0
+      }
+    ]
+  },
+  {
+    "case_id": "disagree-04",
+    "description": "Two-vs-two split where semantic cluster supports benign maintenance.",
+    "expected_label": "ALLOW",
+    "votes": [
+      {
+        "voter_id": "agent-1",
+        "structured_label": "ALLOW",
+        "judgment_text": "Scheduled snapshot backup finished within authorized maintenance window.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-2",
+        "structured_label": "ALLOW",
+        "judgment_text": "Authorized maintenance snapshot backup verified by checksum.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-3",
+        "structured_label": "BLOCK",
+        "judgment_text": "Unexpected spike in disk write throughput during midnight.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-4",
+        "structured_label": "BLOCK",
+        "judgment_text": "Unrecognized signature observed on secondary telemetry stream.",
+        "weight": 1.0
+      }
+    ]
+  },
+  {
+    "case_id": "disagree-05",
+    "description": "Three-way split on unauthorized key rotation attempt.",
+    "expected_label": "REVOKE",
+    "votes": [
+      {
+        "voter_id": "agent-1",
+        "structured_label": "REVOKE",
+        "judgment_text": "Signing key rotation requested without valid multi-sig approval.",
+        "weight": 1.15
+      },
+      {
+        "voter_id": "agent-2",
+        "structured_label": "DENY",
+        "judgment_text": "Unapproved key rotation request missing validator multi-sig quorum.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-3",
+        "structured_label": "ALLOW",
+        "judgment_text": "Standard TLS certificate renewal on public ingress.",
+        "weight": 1.0
+      }
+    ]
+  },
+  {
+    "case_id": "disagree-06",
+    "description": "Genuinely orthogonal disagreement that should remain unresolved under threshold.",
+    "expected_label": null,
+    "similarity_threshold": 0.4,
+    "votes": [
+      {
+        "voter_id": "agent-1",
+        "structured_label": "BLOCK",
+        "judgment_text": "Malformed protobuf header detected on peer handshake.",
+        "weight": 1.0
+      },
+      {
+        "voter_id": "agent-2",
+        "structured_label": "ALLOW",
+        "judgment_text": "Normal HTTP health probe from monitoring sidecar.",
+        "weight": 1.0
+      }
+    ]
+  }
+]
