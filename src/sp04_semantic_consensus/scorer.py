@@ -52,12 +52,8 @@ class DeterministicSemanticScorer:
 
     def embed(self, text: str) -> tuple[float, ...]:
         """Embed text into an L2-normalized vector deterministically."""
-        features = extract_features(text)
-        if not features:
-            return tuple(0.0 for _ in range(self.dim))
-
         vector = [0.0] * self.dim
-        for feature, weight in features:
+        for feature, weight in extract_features(text):
             for proj_idx in range(self.projections_per_feature):
                 digest = hashlib.sha256(
                     f"{self.seed}:{feature}:{proj_idx}".encode("utf-8")
