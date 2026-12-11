@@ -13,6 +13,7 @@ if str(SRC_DIR) not in sys.path:
 
 from sp04_semantic_consensus.evaluator import (
     evaluate_cases,
+    format_comparison_json,
     format_comparison_markdown,
     load_disagreement_cases,
 )
@@ -34,11 +35,20 @@ def main() -> int:
         default=42,
         help="Deterministic seed passed to the semantic scorer.",
     )
+    parser.add_argument(
+        "--format",
+        choices=("markdown", "json"),
+        default="markdown",
+        help="Output format for the comparison summary.",
+    )
     args = parser.parse_args()
 
     cases = load_disagreement_cases(args.dataset)
     hard_metrics, semantic_metrics = evaluate_cases(cases, seed=args.seed)
-    print(format_comparison_markdown([hard_metrics, semantic_metrics]))
+    if args.format == "json":
+        print(format_comparison_json([hard_metrics, semantic_metrics], seed=args.seed))
+    else:
+        print(format_comparison_markdown([hard_metrics, semantic_metrics]))
     return 0
 
 

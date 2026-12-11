@@ -1,10 +1,12 @@
 """Unit tests for the disagreement dataset and comparison evaluator."""
 
+import json
 from pathlib import Path
 import unittest
 
 from sp04_semantic_consensus.evaluator import (
     evaluate_cases,
+    format_comparison_json,
     format_comparison_markdown,
     load_disagreement_cases,
 )
@@ -40,6 +42,16 @@ class TestDisagreementEvaluator(unittest.TestCase):
         self.assertIn("Hard Vote (baseline)", table)
         self.assertIn("Hard Vote + SP04 Tie-breaker", table)
         self.assertIn("| Strategy |", table)
+
+    def test_format_comparison_json_contains_metrics(self) -> None:
+        cases = load_disagreement_cases(DATASET_PATH)
+        hard_metrics, semantic_metrics = evaluate_cases(cases, seed=42)
+
+        payload = json.loads(format_comparison_json([hard_metrics, semantic_metrics], seed=42))
+
+        self.assertEqual(payload["seed"], 42)
+        self.assertEqual(len(payload["results"]), 2)
+        self.assertEqual(payload["results"][1]["accuracy"], 1.0)
 
 
 if __name__ == "__main__":

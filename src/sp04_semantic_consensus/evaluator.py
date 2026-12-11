@@ -56,6 +56,18 @@ class StrategyMetrics:
     def accuracy(self) -> float:
         return self.correct_cases / self.total_cases if self.total_cases else 0.0
 
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "strategy": self.strategy,
+            "total_cases": self.total_cases,
+            "resolved_cases": self.resolved_cases,
+            "resolution_rate": round(self.resolution_rate, 4),
+            "correct_cases": self.correct_cases,
+            "incorrect_cases": self.incorrect_cases,
+            "unresolved_cases": self.unresolved_cases,
+            "accuracy": round(self.accuracy, 4),
+        }
+
 
 def load_disagreement_cases(path: str | Path) -> list[LabelledDisagreementCase]:
     """Load labelled disagreement cases from a JSON file."""
@@ -140,3 +152,12 @@ def format_comparison_markdown(metrics_list: Sequence[StrategyMetrics]) -> str:
             f"{m.resolution_rate:.1%} | {m.correct_cases} | {m.incorrect_cases} | {m.accuracy:.1%} |"
         )
     return "\n".join(lines)
+
+
+def format_comparison_json(metrics_list: Sequence[StrategyMetrics], seed: int) -> str:
+    """Format strategy metrics as deterministic JSON for downstream reporting."""
+    payload = {
+        "seed": seed,
+        "results": [m.to_dict() for m in metrics_list],
+    }
+    return json.dumps(payload, indent=2)
